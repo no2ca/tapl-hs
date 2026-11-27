@@ -42,7 +42,7 @@ termSubst j s = walk 0
 
 -- | β簡約用の代入: termSubstTop s t = ↑-1 ([0 ↦ ↑1 (s)] t)。
 termSubstTop :: Term -> Term -> Term
-termSubstTop _ _ = error "TODO: termSubstTop"
+termSubstTop s t = termShift (-1) (termSubst 0 (termShift 1 s) t)
 
 -- | 正規形 (値または行き詰まり) になるまで評価する。
 eval :: Term -> Term
