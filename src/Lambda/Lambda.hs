@@ -7,6 +7,12 @@ data Term
   deriving (Eq, Show)
 
 eval1 :: Term -> Maybe Term
+-- E-AppAbs
+eval1 (TmApp (TmAbs t12) v2)
+  | isVal v2 = Just (termSubstTop v2 t12)
+-- E-App2
+eval1 (TmApp v1 t2)
+  | isVal v1 = (\t2' -> TmApp v1 t2') <$> eval1 t2
 -- E-App1
 eval1 (TmApp t1 t2) = (\t1' -> TmApp t1' t2) <$> eval1 t1
 eval1 _ = Nothing
