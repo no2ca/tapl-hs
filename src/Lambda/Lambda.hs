@@ -46,14 +46,14 @@ termSubst j s = walk 0
   walk c (TmAbs t1) = TmAbs (walk (c + 1) t1)
   walk c (TmApp t1 t2) = TmApp (walk c t1) (walk c t2)
 
--- | β簡約用の代入: termSubstTop s t = ↑-1 ([0 ↦ ↑1 (s)] t)。
+-- β簡約用の代入: termSubstTop s t = ↑-1 ([0 ↦ ↑1 (s)] t)。
 termSubstTop :: Term -> Term -> Term
 termSubstTop s t = termShift (-1) (termSubst 0 (termShift 1 s) t)
 
--- | 正規形 (値または行き詰まり) になるまで評価する。
+-- 正規形 (値または行き詰まり) になるまで評価する。
 eval :: Term -> Term
-eval _ = error "TODO: eval"
+eval t = maybe t eval (eval1 t)
 
--- | 評価の各ステップを最初の項から順に並べる。
+-- 評価の各ステップを最初の項から順に並べる。
 evalSteps :: Term -> [Term]
 evalSteps _ = error "TODO: evalSteps"
