@@ -50,10 +50,10 @@ termSubst j s = walk 0
 termSubstTop :: Term -> Term -> Term
 termSubstTop s t = termShift (-1) (termSubst 0 (termShift 1 s) t)
 
--- 正規形 (値または行き詰まり) になるまで評価する。
+-- 正規形 (値または行き詰まり) になるまで評価する
 eval :: Term -> Term
 eval t = maybe t eval (eval1 t)
 
--- 評価の各ステップを最初の項から順に並べる。
+-- 評価の各ステップを最初の項から順に並べる
 evalSteps :: Term -> [Term]
-evalSteps _ = error "TODO: evalSteps"
+evalSteps t = t : maybe [] evalSteps (eval1 t)
